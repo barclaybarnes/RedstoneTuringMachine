@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 61,
+    "description": "RS latch: one bit of memory"
+  }
+}
