@@ -1,0 +1,20 @@
+{
+  "name": "parity",
+  "description": "Accepts binary strings with an even number of 1s. Tiny on purpose: 4 states, 4 tape symbols, so the ROM is 32 rows. Build this one FIRST -- it is the integration test, not the showpiece.",
+  "states": ["even", "odd", "accept", "reject"],
+  "input_alphabet": ["0", "1"],
+  "tape_alphabet": [">", "0", "1", "_"],
+  "start": "even",
+  "accept": "accept",
+  "reject": "reject",
+  "delta": [
+    { "state": "even", "read": ">", "next": "even",   "write": ">", "move": "R" },
+    { "state": "even", "read": "0", "next": "even",   "write": "0", "move": "R" },
+    { "state": "even", "read": "1", "next": "odd",    "write": "1", "move": "R" },
+    { "state": "even", "read": "_", "next": "accept", "write": "_", "move": "R" },
+
+    { "state": "odd",  "read": "0", "next": "odd",    "write": "0", "move": "R" },
+    { "state": "odd",  "read": "1", "next": "even",   "write": "1", "move": "R" },
+    { "state": "odd",  "read": "_", "next": "reject", "write": "_", "move": "R" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "zeros_ones",
+  "description": "Decides {0^n 1^n | n >= 0}. Two phases: validate the input is in 0*1*, then repeatedly cross off one 0 and one matching 1.",
+  "states": [
+    "init",
+    "check0",
+    "check1",
+    "rewind",
+    "next",
+    "find1",
+    "back",
+    "accept",
+    "reject"
+  ],
+  "input_alphabet": ["0", "1"],
+  "tape_alphabet": [">", "0", "1", "x", "_"],
+  "start": "init",
+  "accept": "accept",
+  "reject": "reject",
+  "delta": [
+    { "state": "init",   "read": ">", "next": "check0", "write": ">", "move": "R" },
+
+    { "state": "check0", "read": "0", "next": "check0", "write": "0", "move": "R" },
+    { "state": "check0", "read": "1", "next": "check1", "write": "1", "move": "R" },
+    { "state": "check0", "read": "_", "next": "rewind", "write": "_", "move": "L" },
+
+    { "state": "check1", "read": "1", "next": "check1", "write": "1", "move": "R" },
+    { "state": "check1", "read": "0", "next": "reject", "write": "0", "move": "R" },
+    { "state": "check1", "read": "_", "next": "rewind", "write": "_", "move": "L" },
+
+    { "state": "rewind", "read": "0", "next": "rewind", "write": "0", "move": "L" },
+    { "state": "rewind", "read": "1", "next": "rewind", "write": "1", "move": "L" },
+    { "state": "rewind", "read": ">", "next": "next",   "write": ">", "move": "R" },
+
+    { "state": "next",   "read": "x", "next": "next",   "write": "x", "move": "R" },
+    { "state": "next",   "read": "0", "next": "find1",  "write": "x", "move": "R" },
+    { "state": "next",   "read": "1", "next": "reject", "write": "1", "move": "R" },
+    { "state": "next",   "read": "_", "next": "accept", "write": "_", "move": "R" },
+
+    { "state": "find1",  "read": "0", "next": "find1",  "write": "0", "move": "R" },
+    { "state": "find1",  "read": "x", "next": "find1",  "write": "x", "move": "R" },
+    { "state": "find1",  "read": "1", "next": "back",   "write": "x", "move": "L" },
+    { "state": "find1",  "read": "_", "next": "reject", "write": "_", "move": "L" },
+
+    { "state": "back",   "read": "0", "next": "back",   "write": "0", "move": "L" },
+    { "state": "back",   "read": "1", "next": "back",   "write": "1", "move": "L" },
+    { "state": "back",   "read": "x", "next": "back",   "write": "x", "move": "L" },
+    { "state": "back",   "read": ">", "next": "next",   "write": ">", "move": "R" }
+  ]
+}
